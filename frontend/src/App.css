@@ -8,8 +8,9 @@
 
 body {
   font-family: 'Inter', sans-serif;
-  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #dbeafe 100%);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
   min-height: 100vh;
+  color: #e2e8f0;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -27,24 +28,24 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-track {
-  background: #e0f2fe;
+  background: #1e293b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0ea5e9;
+  background: #3b82f6;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0284c7;
+  background: #2563eb;
 }
 
-/* Glass effect utility */
+/* Glass effect utility - Dark Mode */
 .glass-effect {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(30, 41, 59, 0.6);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  box-shadow: 0 8px 32px rgba(14, 165, 233, 0.1);
+  border: 1px solid rgba(71, 85, 105, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
 }
 
 /* Animations */

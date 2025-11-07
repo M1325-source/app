@@ -170,14 +170,14 @@ const HomePage = () => {
       <div className="max-w-7xl mx-auto mb-8 fade-in-up">
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-xl flex items-center justify-center shadow-lg">
+            <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/50">
               <Eye className="w-7 h-7 text-white" />
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-600 bg-clip-text text-transparent">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-blue-400 via-cyan-400 to-blue-400 bg-clip-text text-transparent">
               VisionVoice
             </h1>
           </div>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
             AI-powered accessibility assistant that transforms images into spoken words in any language
           </p>
         </div>
@@ -185,18 +185,18 @@ const HomePage = () => {
         {/* Features */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           {[
-            { icon: Eye, title: 'Smart OCR', desc: 'Extract text with 95%+ accuracy' },
-            { icon: Languages, title: 'Multi-language', desc: 'Translate to 13+ languages' },
-            { icon: Volume2, title: 'Natural Speech', desc: '9 premium AI voices' },
+            { icon: Eye, title: 'Smart OCR', desc: 'Extract text with 95%+ accuracy', color: 'blue' },
+            { icon: Languages, title: 'Multi-language', desc: 'Translate to 13+ languages', color: 'purple' },
+            { icon: Volume2, title: 'Natural Speech', desc: '9 premium AI voices', color: 'cyan' },
           ].map((feature, idx) => (
             <div
               key={idx}
-              className="glass-effect rounded-2xl p-5 hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              className="glass-effect rounded-2xl p-5 hover:shadow-xl hover:shadow-blue-500/20 transition-all duration-300 hover:-translate-y-1 border border-slate-700"
               style={{ animationDelay: `${idx * 100}ms` }}
             >
-              <feature.icon className="w-8 h-8 text-blue-500 mb-3" />
-              <h3 className="font-semibold text-gray-800 mb-1">{feature.title}</h3>
-              <p className="text-sm text-gray-600">{feature.desc}</p>
+              <feature.icon className={`w-8 h-8 text-${feature.color}-400 mb-3`} />
+              <h3 className="font-semibold text-slate-100 mb-1">{feature.title}</h3>
+              <p className="text-sm text-slate-400">{feature.desc}</p>
             </div>
           ))}
         </div>
@@ -207,13 +207,13 @@ const HomePage = () => {
         {/* Left Column - Upload & Settings */}
         <div className="space-y-6">
           {/* Upload Area */}
-          <Card className="glass-effect border-2 border-white shadow-xl">
+          <Card className="glass-effect border-slate-700 shadow-xl bg-slate-800/50">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Upload className="w-5 h-5 text-blue-500" />
+              <CardTitle className="flex items-center gap-2 text-slate-100">
+                <Upload className="w-5 h-5 text-blue-400" />
                 Upload Image
               </CardTitle>
-              <CardDescription>Drag & drop or click to select an image file</CardDescription>
+              <CardDescription className="text-slate-400">Drag & drop or click to select an image file</CardDescription>
             </CardHeader>
             <CardContent>
               <div
@@ -224,8 +224,8 @@ const HomePage = () => {
                 onClick={() => fileInputRef.current?.click()}
                 className={`border-3 border-dashed rounded-2xl p-8 text-center cursor-pointer transition-all duration-300 ${
                   isDragging
-                    ? 'border-blue-500 bg-blue-50 scale-105'
-                    : 'border-gray-300 hover:border-blue-400 hover:bg-blue-50/50'
+                    ? 'border-blue-400 bg-blue-500/10 scale-105'
+                    : 'border-slate-600 hover:border-blue-400 hover:bg-blue-500/5'
                 }`}
               >
                 <input
@@ -241,10 +241,10 @@ const HomePage = () => {
                     <img
                       src={filePreview}
                       alt="Preview"
-                      className="max-h-64 mx-auto rounded-xl shadow-lg object-contain"
+                      className="max-h-64 mx-auto rounded-xl shadow-lg object-contain border border-slate-700"
                       data-testid="image-preview"
                     />
-                    <p className="text-sm text-gray-600 font-medium">{file?.name}</p>
+                    <p className="text-sm text-slate-300 font-medium">{file?.name}</p>
                     <Button
                       variant="outline"
                       size="sm"
@@ -254,6 +254,7 @@ const HomePage = () => {
                         setFilePreview(null);
                         setResult(null);
                       }}
+                      className="border-slate-600 text-slate-300 hover:bg-slate-700"
                       data-testid="change-image-btn"
                     >
                       Change Image
@@ -261,14 +262,14 @@ const HomePage = () => {
                   </div>
                 ) : (
                   <div className="space-y-4">
-                    <div className="w-20 h-20 mx-auto bg-gradient-to-br from-blue-400 to-cyan-300 rounded-full flex items-center justify-center shadow-lg">
+                    <div className="w-20 h-20 mx-auto bg-gradient-to-br from-blue-500 to-cyan-400 rounded-full flex items-center justify-center shadow-lg shadow-blue-500/50">
                       <Upload className="w-10 h-10 text-white" />
                     </div>
                     <div>
-                      <p className="text-lg font-medium text-gray-700 mb-1">
+                      <p className="text-lg font-medium text-slate-200 mb-1">
                         Drop your image here
                       </p>
-                      <p className="text-sm text-gray-500">or click to browse</p>
+                      <p className="text-sm text-slate-400">or click to browse</p>
                     </div>
                   </div>
                 )}
@@ -277,25 +278,25 @@ const HomePage = () => {
           </Card>
 
           {/* Settings */}
-          <Card className="glass-effect border-2 border-white shadow-xl">
+          <Card className="glass-effect border-slate-700 shadow-xl bg-slate-800/50">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-blue-500" />
+              <CardTitle className="flex items-center gap-2 text-slate-100">
+                <Sparkles className="w-5 h-5 text-cyan-400" />
                 Processing Settings
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div>
-                <label className="text-sm font-medium text-gray-700 mb-2 block">
+                <label className="text-sm font-medium text-slate-300 mb-2 block">
                   Source Language
                 </label>
                 <Select value={sourceLang} onValueChange={setSourceLang}>
-                  <SelectTrigger data-testid="source-lang-select">
+                  <SelectTrigger data-testid="source-lang-select" className="bg-slate-700/50 border-slate-600 text-slate-100">
                     <SelectValue placeholder="Select source language" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="bg-slate-800 border-slate-600">
                     {languages.map((lang) => (
-                      <SelectItem key={lang.code} value={lang.code}>
+                      <SelectItem key={lang.code} value={lang.code} className="text-slate-100">
                         {lang.name}
                       </SelectItem>
                     ))}
@@ -304,16 +305,16 @@ const HomePage = () => {
               </div>
 
               <div>
-                <label className="text-sm font-medium text-gray-700 mb-2 block">
+                <label className="text-sm font-medium text-slate-300 mb-2 block">
                   Target Language *
                 </label>
                 <Select value={targetLang} onValueChange={setTargetLang}>
-                  <SelectTrigger data-testid="target-lang-select">
+                  <SelectTrigger data-testid="target-lang-select" className="bg-slate-700/50 border-slate-600 text-slate-100">
                     <SelectValue placeholder="Select target language" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="bg-slate-800 border-slate-600">
                     {languages.filter(l => l.code !== 'auto').map((lang) => (
-                      <SelectItem key={lang.code} value={lang.code}>
+                      <SelectItem key={lang.code} value={lang.code} className="text-slate-100">
                         {lang.name}
                       </SelectItem>
                     ))}
@@ -322,16 +323,16 @@ const HomePage = () => {
               </div>
 
               <div>
-                <label className="text-sm font-medium text-gray-700 mb-2 block">
+                <label className="text-sm font-medium text-slate-300 mb-2 block">
                   Voice
                 </label>
                 <Select value={voice} onValueChange={setVoice}>
-                  <SelectTrigger data-testid="voice-select">
+                  <SelectTrigger data-testid="voice-select" className="bg-slate-700/50 border-slate-600 text-slate-100">
                     <SelectValue placeholder="Select voice" />
                   </SelectTrigger>
-                  <SelectContent>
+                  <SelectContent className="bg-slate-800 border-slate-600">
                     {voices.map((v) => (
-                      <SelectItem key={v.id} value={v.id}>
+                      <SelectItem key={v.id} value={v.id} className="text-slate-100">
                         {v.name} - {v.description}
                       </SelectItem>
                     ))}
@@ -340,7 +341,7 @@ const HomePage = () => {
               </div>
 
               <div>
-                <label className="text-sm font-medium text-gray-700 mb-2 block">
+                <label className="text-sm font-medium text-slate-300 mb-2 block">
                   Speed: {speed}x
                 </label>
                 <input
@@ -350,7 +351,7 @@ const HomePage = () => {
                   step="0.1"
                   value={speed}
                   onChange={(e) => setSpeed(parseFloat(e.target.value))}
-                  className="w-full h-2 bg-blue-200 rounded-lg appearance-none cursor-pointer accent-blue-500"
+                  className="w-full h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500"
                   data-testid="speed-slider"
                 />
               </div>
@@ -358,7 +359,7 @@ const HomePage = () => {
               <Button
                 onClick={handleProcess}
                 disabled={!file || processing || !targetLang}
-                className="w-full bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 text-white font-semibold py-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300"
+                className="w-full bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-600 hover:to-cyan-500 text-white font-semibold py-6 rounded-xl shadow-lg shadow-blue-500/50 hover:shadow-xl hover:shadow-blue-500/60 transition-all duration-300"
                 data-testid="process-btn"
               >
                 {processing ? (
@@ -377,7 +378,7 @@ const HomePage = () => {
               {processing && (
                 <div className="space-y-2">
                   <Progress value={uploadProgress} className="h-2" />
-                  <p className="text-sm text-center text-gray-600">
+                  <p className="text-sm text-center text-slate-400">
                     {uploadProgress < 50 ? 'Uploading...' : uploadProgress < 80 ? 'Extracting text...' : 'Generating audio...'}
                   </p>
                 </div>
@@ -391,19 +392,19 @@ const HomePage = () => {
           {result ? (
             <>
               {/* Audio Player */}
-              <Card className="glass-effect border-2 border-white shadow-xl">
+              <Card className="glass-effect border-slate-700 shadow-xl bg-slate-800/50">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Volume2 className="w-5 h-5 text-green-500" />
+                  <CardTitle className="flex items-center gap-2 text-slate-100">
+                    <Volume2 className="w-5 h-5 text-green-400" />
                     Audio Output
                   </CardTitle>
-                  <CardDescription className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-green-500" />
+                  <CardDescription className="flex items-center gap-2 text-slate-400">
+                    <CheckCircle2 className="w-4 h-4 text-green-400" />
                     Generated with {result.voice} voice
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-6 border border-green-200">
+                  <div className="bg-gradient-to-br from-green-900/20 to-emerald-900/20 rounded-xl p-6 border border-green-700/30">
                     <audio
                       ref={audioRef}
                       controls
@@ -418,7 +419,7 @@ const HomePage = () => {
                     <Button
                       onClick={handleDownloadAudio}
                       variant="outline"
-                      className="flex-1 hover:bg-green-50 hover:border-green-300 transition-colors"
+                      className="flex-1 bg-slate-700/50 border-green-700/50 text-green-400 hover:bg-green-900/30 hover:border-green-600 transition-colors"
                       data-testid="download-audio-btn"
                     >
                       <Download className="w-4 h-4 mr-2" />
@@ -427,14 +428,14 @@ const HomePage = () => {
                     <Button
                       onClick={handleDownloadText}
                       variant="outline"
-                      className="flex-1 hover:bg-blue-50 hover:border-blue-300 transition-colors"
+                      className="flex-1 bg-slate-700/50 border-blue-700/50 text-blue-400 hover:bg-blue-900/30 hover:border-blue-600 transition-colors"
                       data-testid="download-text-btn"
                     >
                       <FileText className="w-4 h-4 mr-2" />
                       Download Text
                     </Button>
                   </div>
-                  <div className="text-sm text-gray-600 flex items-center gap-2">
+                  <div className="text-sm text-slate-400 flex items-center gap-2">
                     <AlertCircle className="w-4 h-4" />
                     Confidence: {(result.confidence * 100).toFixed(1)}%
                   </div>
@@ -442,10 +443,10 @@ const HomePage = () => {
               </Card>
 
               {/* Extracted Text */}
-              <Card className="glass-effect border-2 border-white shadow-xl">
+              <Card className="glass-effect border-slate-700 shadow-xl bg-slate-800/50">
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <FileText className="w-5 h-5 text-blue-500" />
+                  <CardTitle className="flex items-center gap-2 text-slate-100">
+                    <FileText className="w-5 h-5 text-blue-400" />
                     Extracted Text ({result.language_source})
                   </CardTitle>
                 </CardHeader>
@@ -453,7 +454,7 @@ const HomePage = () => {
                   <Textarea
                     value={result.extracted_text}
                     readOnly
-                    className="min-h-[150px] bg-white/50 font-mono text-sm"
+                    className="min-h-[150px] bg-slate-900/50 border-slate-600 text-slate-200 font-mono text-sm"
                     data-testid="extracted-text"
                   />
                 </CardContent>
@@ -461,10 +462,10 @@ const HomePage = () => {
 
               {/* Translated Text */}
               {result.translated_text && result.translated_text !== result.extracted_text && (
-                <Card className="glass-effect border-2 border-white shadow-xl">
+                <Card className="glass-effect border-slate-700 shadow-xl bg-slate-800/50">
                   <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Languages className="w-5 h-5 text-purple-500" />
+                    <CardTitle className="flex items-center gap-2 text-slate-100">
+                      <Languages className="w-5 h-5 text-purple-400" />
                       Translated Text ({result.language_target})
                     </CardTitle>
                   </CardHeader>
@@ -472,7 +473,7 @@ const HomePage = () => {
                     <Textarea
                       value={result.translated_text}
                       readOnly
-                      className="min-h-[150px] bg-white/50 font-mono text-sm"
+                      className="min-h-[150px] bg-slate-900/50 border-slate-600 text-slate-200 font-mono text-sm"
                       data-testid="translated-text"
                     />
                   </CardContent>
@@ -480,12 +481,12 @@ const HomePage = () => {
               )}
             </>
           ) : (
-            <Card className="glass-effect border-2 border-white shadow-xl h-full flex items-center justify-center">
+            <Card className="glass-effect border-slate-700 shadow-xl bg-slate-800/50 h-full flex items-center justify-center">
               <CardContent className="text-center py-16">
-                <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-gray-200 to-gray-300 rounded-full flex items-center justify-center opacity-50">
-                  <Mic className="w-12 h-12 text-gray-400" />
+                <div className="w-24 h-24 mx-auto mb-6 bg-gradient-to-br from-slate-700 to-slate-800 rounded-full flex items-center justify-center">
+                  <Mic className="w-12 h-12 text-slate-500" />
                 </div>
-                <p className="text-gray-500 text-lg">
+                <p className="text-slate-400 text-lg">
                   Upload an image and click Process to see results
                 </p>
               </CardContent>
@@ -496,9 +497,9 @@ const HomePage = () => {
 
       {/* Footer */}
       <div className="max-w-7xl mx-auto mt-12 text-center">
-        <div className="glass-effect rounded-2xl p-6 inline-block">
-          <p className="text-sm text-gray-600">
-            <strong className="text-blue-600">Privacy First:</strong> All processing is secure. EXIF metadata is automatically removed.
+        <div className="glass-effect rounded-2xl p-6 inline-block border border-slate-700">
+          <p className="text-sm text-slate-300">
+            <strong className="text-blue-400">Privacy First:</strong> All processing is secure. EXIF metadata is automatically removed.
           </p>
         </div>
       </div>
