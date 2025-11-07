@@ -219,11 +219,22 @@ async def process_document(
             image = strip_exif_data(image)
             
             # Perform OCR
+            # Map language codes to Tesseract language codes
+            lang_map = {
+                'en': 'eng',
+                'es': 'spa',
+                'fr': 'fra',
+                'de': 'deu',
+                'hi': 'hin',
+                'ar': 'ara'
+            }
+            
             if source_lang == "auto":
-                extracted_text = pytesseract.image_to_string(image)
+                extracted_text = pytesseract.image_to_string(image, lang='eng')
                 detected_lang = detect_language(extracted_text)
             else:
-                extracted_text = pytesseract.image_to_string(image, lang=source_lang[:2] if source_lang != "auto" else "eng")
+                tess_lang = lang_map.get(source_lang[:2], 'eng')
+                extracted_text = pytesseract.image_to_string(image, lang=tess_lang)
                 detected_lang = source_lang
         
         # Clean the extracted text
